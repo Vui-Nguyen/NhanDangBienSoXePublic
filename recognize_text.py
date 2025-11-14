@@ -10,8 +10,11 @@ MAP_CHAR_TO_NUM = {
     'O': '0', 'D': '0', 'Q': '0', 'U': '0',
     'I': '1', 'L': '1', 'J': '1', 'T': '1', 'Y': '1',
     'Z': '2',
-    'A': '4',
-    'B': '8', 'H': '8', 'K': '8'
+    'A': '4', 'N': '4',
+    'S': '5', 'F': '5',
+    'G': '6', 'C': '6',
+    'B': '8', 'H': '8', 'K': '8',
+    'q': '9'
 }
 
 MAP_NUM_TO_CHAR = {
@@ -35,11 +38,10 @@ def preprocess_image(img):
         return img
 
 
-def clean_overlapping_boxes(boxes, iou_threshold=0.80):
+def clean_overlapping_boxes(boxes, iou_threshold=0.45):
     """
     Lọc trùng mạnh hơn (iou 0.80) vì ta gộp 2 lần detect
     """
-    if not boxes: return []
 
     # Sắp xếp theo conf giảm dần
     boxes.sort(key=lambda x: x[4], reverse=True)
@@ -150,7 +152,7 @@ def recognize_plate_text(image_np):
     # --- CHIẾN THUẬT: QUÉT 2 LẦN (GỐC + ĐEN TRẮNG ĐẢO NGƯỢC) ---
 
     # Lần 1: Quét ảnh gốc (Dành cho biển trắng/vàng)
-    results1 = model(image_np, conf=0.1, iou=0.5, verbose=False, augment=True)
+    results1 = model(image_np, conf=0.15, iou=0.5, verbose=False, augment=True)
     boxes1 = results1[0].boxes.data.cpu().numpy().tolist()
 
     # Lần 2: Quét ảnh Xám Đảo Ngược (Dành riêng cho biển Đỏ/Xanh/Quân sự)
