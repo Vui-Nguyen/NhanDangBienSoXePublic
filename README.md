@@ -35,13 +35,45 @@ dataset_new/
 3. Cài đặt Thư viện và Phụ thuộc
    Dự án yêu cầu các thư viện Python được liệt kê trong requirements.txt.
 
-# Tạo và kích hoạt môi trường ảo (Khuyến nghị)
+#Tao va kich hoat moi truong ao
 
 python -m venv .venv
 .venv\Scripts\activate # Dành cho Windows
 
-# Cài đặt tất cả các thư viện cần thiết
+#Cai dat tat ca thu vien neu can thiet
 
 pip install -r requirements.txt
 
 4. Cách Chạy Chương Trình
+
+Cau truc file
+Tuyệt vời! Dựa trên các file và thư mục mà bạn đã đẩy lên (hoặc đã bỏ qua thành công), tôi sẽ tổng hợp và tạo ra một cấu trúc file chuẩn cho dự án Nhận dạng Biển Số Xe của bạn.
+
+Đây là cấu trúc dự kiến của thư mục BienSo (Repository) của bạn, kèm theo giải thích chức năng của từng file/thư mục:
+
+📁 Cấu Trúc Thư Mục Dự Án BienSo
+BienSo/
+├── dataset/  
+│  
+├── dataset_chars/  
+├── dataset_new/  
+├── runs/  
+├── .venv/  
+|
+├── .gitattributes  
+├── .gitignore  
+├── README.md  
+├── requirements.txt  
+|
+├── test_images/  
+├── main.py  
+├── detect_plate.py  
+├── recognize_text.py  
+├── evaluate.py  
+├── resume_train.py  
+├── train_plate.py  
+├── train_chars.py  
+├── yolov8_train.py  
+|
+├── yolov8n.pt  
+└── ... (Các file code và mô hình khác)
