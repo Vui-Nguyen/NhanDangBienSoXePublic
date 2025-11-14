@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+runs/ 
+*.pt
+dataset/
+dataset_chars/
+dataset_new/
