@@ -4,9 +4,6 @@ from PIL import Image, ImageTk
 import os
 import cv2
 import numpy as np
-
-# --- IMPORT MODULE ---
-# Đảm bảo bạn đã có 2 file này trong cùng thư mục
 from detect_plate import detect_plate
 from recognize_text import recognize_plate_text
 

@@ -100,6 +100,39 @@ def sort_chars_robust(boxes, img_w, img_h):
     return sorted(boxes, key=lambda x: x[6])
 
 
+# --- HÀM SỬA LỖI RÁC (CẬP NHẬT MỚI) ---
+def fix_ghost_characters(text):
+    """
+    Hàm chuyên trị lỗi thừa ký tự.
+    Chỉ sửa chuỗi kết quả cuối cùng, không can thiệp vào Model hay Logic cắt.
+    """
+    original = text
+
+    # 1. TRỊ LỖI THỪA SỐ 1 (Lỗi 51C102... -> 51C02...)
+    # Tìm: [Chữ cái A-K] + [Số 1] + [Số bất kỳ]
+    # Thay bằng: [Chữ cái] + [Số bất kỳ] (Vứt số 1 ở giữa đi)
+    text = re.sub(r'([A-K])1([0-9])', r'\1\2', text)
+
+    # 2. TRỊ LỖI RÁC Ở ĐẦU (Lỗi A51..., U60...)
+    # Nếu chuỗi dài > 8 ký tự (biển chuẩn chỉ 8-9)
+    # VÀ Ký tự đầu KHÔNG PHẢI SỐ (là rác A, U, R...)
+    # VÀ Ký tự thứ 2 LÀ SỐ (đây mới là bắt đầu mã tỉnh)
+    if len(text) > 8 and not text[0].isdigit() and text[1].isdigit():
+        text = text[1:]  # Cắt bỏ ký tự đầu
+
+    # 3. TRỊ LỖI RÁC Ở ĐUỐI (Lỗi ...99G, ...81I)
+    # Nếu chuỗi vẫn dài > 9 ký tự (quá dài so với quy định)
+    # VÀ Ký tự cuối cùng KHÔNG PHẢI SỐ
+    if len(text) > 9 and not text[-1].isdigit():
+        text = text[:-1]  # Cắt bỏ ký tự cuối
+
+    # In ra để bạn thấy nó đã sửa cái gì
+    if text != original:
+        print(f"✨ Đã Fix rác: {original} -> {text}")
+
+    return text
+
+
 def apply_heuristics(text):
     if len(text) > 8:
         if text[0] in ['D', '0', '.', '-', 'G']:
