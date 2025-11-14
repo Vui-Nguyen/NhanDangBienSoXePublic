@@ -17,7 +17,7 @@ git clone [https://github.com/Vui-Nguyen/NhanDangBienSoXe.git](https://github.co
 cd NhanDangBienSoXe
 ```
 
-### 2. Tải Tập Dữ Liệu (Datasets) - Bắt buộc
+### 2. Tải Tập Dữ Liệu (Datasets) Va model da duoc train - Bắt buộc
 
 Do dung lượng lớn, các tập dữ liệu huấn luyện và kiểm tra đã được lưu trữ ngoài.
 
@@ -57,10 +57,10 @@ pip install -r requirements.txt
 📁 Cấu Trúc Thư Mục Dự Án BienSo
 
 BienSo/
-├── dataset/  
-│  
+|── dataset/
 ├── dataset_chars/  
 ├── dataset_new/  
+├──Models/
 ├── runs/  
 ├── .venv/  
 |

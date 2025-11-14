@@ -3,7 +3,7 @@ import numpy as np
 from ultralytics import YOLO
 
 # --- CẤU HÌNH ---
-MODEL_PATH = "Models/plate/best.pt"  # Model mới của bạn
+MODEL_PATH = "runs/detect/plate_detector/weights/best.pt"  # Model mới của bạn
 IMG_SIZE = 640
 CONF_THRESHOLD = 0.25
 

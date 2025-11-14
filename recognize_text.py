@@ -4,7 +4,7 @@ from ultralytics import YOLO
 import re
 
 # --- CẤU HÌNH ---
-CHAR_MODEL_PATH = "Models/char/best.pt"
+CHAR_MODEL_PATH = "runs/detect/char_detector/weights/best.pt"
 
 MAP_CHAR_TO_NUM = {
     'O': '0', 'D': '0', 'Q': '0', 'U': '0',
