@@ -1,6 +1,6 @@
 ultralytics
-paddleocr
-paddlepaddle  # Bắt buộc để PaddleOCR hoạt động
-numpy         # Bắt buộc vì OpenCV, YOLO và PaddleOCR đều dùng NumPy array
+paddlepaddle==2.6.1
+paddleocr==2.7.0.3
+numpy         
 opencv-python
 pillow
