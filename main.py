@@ -1,11 +1,10 @@
 import tkinter as tk
 from tkinter import filedialog, ttk, messagebox
 from PIL import Image, ImageTk
-import os
+
 import cv2
-import numpy as np
 from detect_plate import detect_plate
-from recognize_text import recognize_plate_text
+from recognize_text import TextRecognizer
 
 # (Lưu ý: File code nhận diện ký tự lúc nãy bạn hãy lưu tên là recognize_text.py nhé)
 
@@ -21,6 +20,7 @@ class LPR_App:
         master.geometry("950x650")
 
         # Biến lưu trữ
+        self.ocr_model = TextRecognizer()
         self.image_path = None
         self.photo_ref_main = None
         self.photo_ref_crop = None
@@ -123,10 +123,11 @@ class LPR_App:
             self.display_image(plate_crop, self.lbl_img_crop)
 
             # --- BƯỚC 4: ĐỌC CHỮ (RECOGNIZE) ---
-            final_text = recognize_plate_text(plate_crop)
+            final_text, confidence = self.ocr_model.recognize_with_retry(plate_crop)
+            print(f"Text: {final_text} - Conf: {confidence}")
 
             # --- BƯỚC 5: HIỂN THỊ KẾT QUẢ ---
-            if "ERROR" in final_text or "UNKNOWN" in final_text or len(final_text) < 3:
+            if len(final_text) < 3:
                 self.lbl_result.config(text="KHÔNG ĐỌC ĐƯỢC", fg="red")
             else:
                 self.lbl_result.config(text=final_text, fg="#008000")
