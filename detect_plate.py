@@ -28,6 +28,7 @@ def detect_plate(image_path_or_np):
     if img is None: return None, None
     img_h, img_w = img.shape[:2]
 
+    # Detect
     results = model(img, imgsz=IMG_SIZE, conf=CONF_THRESHOLD, verbose=False, agnostic_nms=True)
 
     best_score = 0
@@ -42,50 +43,33 @@ def detect_plate(image_path_or_np):
 
             w = x2 - x1
             h = y2 - y1
+
+            # Bỏ qua box quá nhỏ (nhiễu)
             if w < 20 or h < 10: continue
 
-            aspect_ratio = w / h
+            # --- SỬA ĐỔI QUAN TRỌNG: LOGIC PADDING ĐƠN GIẢN HÓA ---
+            # Thay vì mở rộng quá lớn, ta chỉ mở rộng rất nhẹ (khoảng 5-10%)
+            # để đảm bảo không cắt mất viền chữ, nhưng không lấy dư logo xe.
 
-            # --- LOGIC 3 TRƯỜNG HỢP (THÔNG MINH) ---
+            padding_x = 0.05  # Mở rộng ngang 5%
+            padding_y = 0.05  # Mở rộng dọc 5% (Code cũ là 60% -> QUÁ LỚN)
 
-            # CASE 1: BIỂN VUÔNG CHUẨN (Đã bắt trọn vẹn)
-            if aspect_ratio < 2.5:
-                padding_x = 0.08
-                padding_y = 0.10
-                pad_top_bias = 1.0  # Cân bằng
-
-            # CASE 2: BIỂN VUÔNG BỊ MẤT DÒNG TRÊN (Ratio lỡ cỡ 2.5 - 4.0)
-            # Đây là trường hợp xe bán tải: Khung bao quanh '501.38'
-            elif aspect_ratio < 4.0:
-                # SIẾT CHẶT CHIỀU NGANG: Để loại bỏ viền đen bên trái (nguyên nhân ra số 1 ảo)
-                padding_x = 0.04
-
-                # MỞ RỘNG CHIỀU DỌC MẠNH: Để với lên lấy dòng '29H'
-                padding_y = 0.60
-                pad_top_bias = 2.0
-
-                # CASE 3: BIỂN DÀI THẬT (Ratio >= 4.0)
-            else:
-                # Mở rộng ngang để không mất số đầu/cuối
-                padding_x = 0.12
-                # Mở rộng dọc vừa phải
-                padding_y = 0.20
-                pad_top_bias = 1.0
-
-            # Tính toán tọa độ
+            # Tính toán tọa độ mới
             pad_w = int(w * padding_x)
             pad_h = int(h * padding_y)
 
+            # Mở rộng đều các phía (Bỏ bias lệch trên)
             nx1 = max(0, x1 - pad_w)
             nx2 = min(img_w, x2 + pad_w)
-            ny1 = max(0, y1 - int(pad_h * pad_top_bias))
-            ny2 = min(img_h, y2 + pad_h)
+            ny1 = max(0, y1 - pad_h)  # Lấy lên trên một chút xíu thôi
+            ny2 = min(img_h, y2 + pad_h)  # Lấy xuống dưới một chút xíu
 
             area = (nx2 - nx1) * (ny2 - ny1)
-            score = area * conf
+            score = area * conf  # Ưu tiên box to và độ tin cậy cao
 
             if score > best_score:
                 best_score = score
+                # Cắt ảnh (Crop)
                 best_crop = img[ny1:ny2, nx1:nx2]
                 best_box = (nx1, ny1, nx2, ny2)
 
