@@ -108,7 +108,7 @@ class LPR_App:
                 # Tạo box giả (lấy toàn bộ kích thước ảnh) để vẽ khung
                 h, w = self.original_cv2_image.shape[:2]
                 box = (0, 0, w, h)
-            # ====================================
+            # ======================================
 
             # --- BƯỚC 2: VẼ KHUNG ---
             img_draw = self.original_cv2_image.copy()
